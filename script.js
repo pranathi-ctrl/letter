@@ -93,6 +93,8 @@ envelopeButton.addEventListener("click", async () => {
 // ==============================
 
 async function typeFullSequence() {
+  startTypingAudio();
+
   await typeIntoElement(dateLine, dateText);
   await wait(300);
 
@@ -127,12 +129,6 @@ async function typeIntoElement(element, text) {
     const extraPause = punctuationPause[character] || 0;
     const tinyHumanVariation = Math.floor(Math.random() * 20);
 
-    if (character.trim() !== "" && extraPause === 0) {
-      startTypingAudio();
-    } else {
-      pauseTypingAudio();
-    }
-
     if (i % 16 === 0) {
       window.scrollTo({
         top: document.body.scrollHeight,
@@ -148,14 +144,14 @@ function startTypingAudio() {
   if (!typingSound) return;
 
   typingSound.volume = 0.12;
+  typingSound.loop = true;
 
   if (typingSound.paused) {
     typingSound.play().catch(error => {
-      console.error("Typing audio error:", error);
+      console.log("Typing audio could not play:", error);
     });
   }
 }
-
 
 function pauseTypingAudio() {
   if (!typingSound) return;
@@ -163,12 +159,6 @@ function pauseTypingAudio() {
   typingSound.pause();
   typingSound.currentTime = 0;
 }
-
-
-function wait(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
 
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
