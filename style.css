@@ -165,23 +165,6 @@ h1 {
   z-index: 4;
 }
 
-.heart-seal {
-  position: absolute;
-  top: 85px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: none;
-  color: #d93838;
-  border-radius: 0;
-  width: auto;
-  height: auto;
-  display: block;
-  font-size: 2.2rem;
-  box-shadow: none;
-  text-shadow: 0 4px 10px rgba(217, 56, 56, 0.4);
-  z-index: 5;
-  transition: opacity 0.3s ease;
-}
 
 /* Envelope Hover State */
 .envelope-wrap:hover .envelope-flap {
