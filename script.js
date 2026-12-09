@@ -2,7 +2,7 @@
 // 1) LETTER CONTENT & CONFIG
 // ==============================
 
-const dateText = "for you, always";
+const dateText = "2026/12/18";
 const greetingText = "To My Dearest Aidan,";
 const bodyText = `There’s a Spanish saying I learned when I was in school that my teacher taught us. Hoy te quiero más que ayer, pero menos que mañana. When you put it into Google Translate (but since you’re a Duolingo warrior, I doubt you need to), it translates to "Today I love you more than yesterday, but less than tomorrow." Being young and very far from in love, I brushed it off as being a cheesy old saying that was not worth my time to try understanding. But I get it now. Loving you has taught me that love is never static, it grows and changes.
 
