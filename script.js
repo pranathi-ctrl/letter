@@ -145,18 +145,30 @@ async function typeIntoElement(element, text) {
 }
 
 function startTypingAudio() {
-  if (!typingSound || !typingSound.src) return;
+  if (!typingSound) return;
+
   typingSound.volume = 0.12;
-  typingSound.loop = true;
+
   if (typingSound.paused) {
-    typingSound.play().catch(() => {});
+    typingSound.play().catch(error => {
+      console.error("Typing audio error:", error);
+    });
   }
 }
 
+
 function pauseTypingAudio() {
   if (!typingSound) return;
+
   typingSound.pause();
+  typingSound.currentTime = 0;
 }
+
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
