@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  background: #231821;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Gradient Glow Backgrounds */
+.background-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.glow-one {
+  width: 350px;
+  height: 350px;
+  background: #e27d7d;
+  top: -50px;
+  left: -50px;
+}
+
+.glow-two {
+  width: 400px;
+  height: 400px;
+  background: #8b3a42;
+  bottom: -50px;
+  right: -50px;
+}
+
+.glow-three {
+  width: 300px;
+  height: 300px;
+  background: #f4c2c2;
+  top: 40%;
+  left: 30%;
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.screen.visible {
+  display: flex;
+  opacity: 1;
+}
+
+h1 {
+  font-family: 'Courier Prime', monospace;
+  color: #ffffff;
+  font-size: 1.8rem;
+  margin-top: 25px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.intro-copy {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+/* ENVELOPE STYLING & ORIGINAL HOVER ANIMATION */
+.envelope-wrap {
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  margin-top: 40px;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  background: #faf6f0;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.envelope-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #eee6db;
+  border-radius: 12px;
+  top: 0;
+  left: 0;
+}
+
+.letter-preview {
+  position: absolute;
+  bottom: 12px;
+  left: 5%;
+  width: 90%;
+  height: 85%;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Courier Prime', monospace;
+  color: #d93838;
+  font-size: 0.9rem;
+  transition: transform 0.4s ease-in-out;
+  z-index: 2;
+}
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid #f2eae0;
+  border-right: 140px solid #f2eae0;
+  border-bottom: 100px solid #e3d7c7;
+  border-top: 80px solid transparent;
+  border-radius: 0 0 12px 12px;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 100px solid #ede3d5;
+  transform-origin: top center;
+  transition: transform 0.5s ease-in-out, z-index 0.5s ease-in-out;
+  z-index: 4;
+}
+
+.heart-seal {
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  color: #d93838;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  display: block;
+  font-size: 2.2rem;
+  box-shadow: none;
+  text-shadow: 0 4px 10px rgba(217, 56, 56, 0.4);
+  z-index: 5;
+  transition: opacity 0.3s ease;
+}
+
+/* Envelope Hover State */
+.envelope-wrap:hover .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrap:hover .letter-preview {
+  transform: translateY(-45px);
+}
+
+.envelope-wrap:hover .heart-seal {
+  opacity: 0;
+}
+
+/* LETTER CARD STYLING */
+.letter-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 35px 28px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.date-line {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 20px;
+  text-transform: lowercase;
+  min-height: 1.2em;
+}
+
+.letter-content h2 {
+  font-family: 'Courier Prime', monospace;
+  font-size: 1.3rem;
+  color: #2c2c2c;
+  margin-bottom: 20px;
+  font-weight: 700;
+  min-height: 1.4em;
+}
+
+.typed-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #2c2c2c;
+  white-space: pre-wrap;
+  min-height: 120px;
+}
+
+.signature {
+  margin-top: 30px;
+  font-family: 'Courier Prime', monospace;
+  color: #2c2c2c;
+}
+
+.signature-name {
+  font-weight: bold;
+  margin-top: 5px;
+  color: #d93838;
+  min-height: 1.2em;
+}
+
+/* MUSIC PLAYER */
+.player {
+  margin-top: 25px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.player-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.album-dot {
+  width: 32px;
+  height: 32px;
+  background: #d93838;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.song-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.song-subtitle {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.music-button {
+  background: white;
+  color: #231821;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
